@@ -23,7 +23,7 @@ export const AUTOMATIONS = {
       {
         key: 'content',
         name: 'MESSAGE_CONTAINS',
-        inputType: 'multi_text',
+        inputType: 'comma_separated_plain_text',
         filterOperators: OPERATOR_TYPES_2,
       },
       {

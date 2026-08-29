@@ -61,16 +61,7 @@ json.reauthorization_required resource.channel.try(:reauthorization_required?) i
 json.instagram_id resource.channel.try(:instagram_id) if resource.instagram?
 
 ## Tiktok Attributes
-if resource.tiktok?
-  json.business_id resource.channel.try(:business_id)
-  json.reauthorization_required resource.channel.try(:reauthorization_required?)
-end
-
-## Twitter Attributes
-json.profile_id resource.channel.try(:profile_id) if resource.twitter?
-
-## LINE Attributes
-json.line_channel_id resource.channel.try(:line_channel_id) if resource.channel_type == 'Channel::Line'
+json.reauthorization_required resource.channel.try(:reauthorization_required?) if resource.tiktok?
 
 ## Twilio Attributes
 json.messaging_service_sid resource.channel.try(:messaging_service_sid)

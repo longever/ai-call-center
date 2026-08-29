@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { useToggle } from '@vueuse/core';
 import { useI18n } from 'vue-i18n';
-import { dynamicTime, exactTimestamp } from 'shared/helpers/timeHelper';
+import { dynamicTime } from 'shared/helpers/timeHelper';
 import { usePolicy } from 'dashboard/composables/usePolicy';
 
 import CardLayout from 'dashboard/components-next/CardLayout.vue';
@@ -106,13 +106,7 @@ const handleAction = ({ action, value }) => {
       <span class="text-sm truncate text-n-slate-11">
         {{ description || 'Description not available' }}
       </span>
-      <span
-        v-tooltip.top="{
-          content: exactTimestamp(updatedAt),
-          delay: { show: 500, hide: 0 },
-        }"
-        class="text-sm text-n-slate-11 line-clamp-1 shrink-0"
-      >
+      <span class="text-sm text-n-slate-11 line-clamp-1 shrink-0">
         {{ lastUpdatedAt }}
       </span>
     </div>

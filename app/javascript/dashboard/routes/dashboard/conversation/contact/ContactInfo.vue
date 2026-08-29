@@ -5,7 +5,7 @@ import {
   DuplicateContactException,
   ExceptionWithMessage,
 } from 'shared/helpers/CustomErrors';
-import { exactTimestamp } from 'shared/helpers/timeHelper';
+import { dynamicTime } from 'shared/helpers/timeHelper';
 import { useAdmin } from 'dashboard/composables/useAdmin';
 import ContactInfoRow from './ContactInfoRow.vue';
 import Avatar from 'next/avatar/Avatar.vue';
@@ -105,7 +105,7 @@ export default {
     },
   },
   methods: {
-    exactTimestamp,
+    dynamicTime,
     toggleEditModal() {
       this.showEditModal = !this.showEditModal;
     },
@@ -231,7 +231,7 @@ export default {
             <span
               v-if="contact.created_at"
               v-tooltip.left="
-                `${$t('CONTACT_PANEL.CREATED_AT_LABEL')} ${exactTimestamp(
+                `${$t('CONTACT_PANEL.CREATED_AT_LABEL')} ${dynamicTime(
                   contact.created_at
                 )}`
               "

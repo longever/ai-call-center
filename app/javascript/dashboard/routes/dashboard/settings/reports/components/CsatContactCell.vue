@@ -45,14 +45,7 @@ defineProps({
           <span>#{{ conversationId }}</span>
         </a>
         <span>·</span>
-        <span
-          v-tooltip.top="{
-            content: createdAt,
-            delay: { show: 500, hide: 0 },
-          }"
-        >
-          {{ createdAgo }}
-        </span>
+        <span :title="createdAt">{{ createdAgo }}</span>
       </div>
     </div>
   </div>

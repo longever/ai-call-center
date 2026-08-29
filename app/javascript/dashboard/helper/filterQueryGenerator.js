@@ -3,6 +3,10 @@ const setArrayValues = item => {
 };
 
 const generateValues = item => {
+  if (item.attribute_key === 'content') {
+    const values = item.values || '';
+    return values.split(',');
+  }
   if (Array.isArray(item.values)) {
     return setArrayValues(item);
   }
@@ -19,6 +23,8 @@ const generatePayload = data => {
   // Make a copy of data to avoid vue data reactivity issues
   const filters = JSON.parse(JSON.stringify(data));
   let payload = filters.map(item => {
+    // If item key is content, we will split it using comma and return as array
+    // FIX ME: Make this generic option instead of using the key directly here
     item.values = generateValues(item);
     return item;
   });

@@ -13,7 +13,6 @@ class ContactMergeAction
       merge_messages
       merge_contact_inboxes
       merge_contact_notes
-      merge_calls
       merge_and_remove_mergee_contact
     end
     @base_contact
@@ -47,10 +46,6 @@ class ContactMergeAction
     ContactInbox.where(contact_id: @mergee_contact.id).update(contact_id: @base_contact.id)
   end
 
-  def merge_calls
-    # overridden in enterprise/app/actions/enterprise/contact_merge_action.rb
-  end
-
   def merge_and_remove_mergee_contact
     mergable_attribute_keys = %w[identifier name email phone_number additional_attributes custom_attributes]
     base_contact_attributes = base_contact.attributes.slice(*mergable_attribute_keys).compact_blank
@@ -65,5 +60,3 @@ class ContactMergeAction
     @base_contact.update!(merged_attributes)
   end
 end
-
-ContactMergeAction.prepend_mod_with('ContactMergeAction')
